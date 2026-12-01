@@ -81,6 +81,7 @@ h1 em{font-style:italic;color:var(--lime);}
 .fp-score-badge{font-family:var(--mono);font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:20px;}
 .fp-score-badge.clean{background:rgba(78,255,192,.12);border:1px solid rgba(78,255,192,.25);color:var(--lime);}
 .fp-score-badge.warn{background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.3);color:var(--amber);}
+.fp-score-badge.na{background:rgba(255,255,255,.06);border:1px solid var(--border-hi);color:var(--txt-2);}
 .fp-checks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
 .fp-check{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.75rem;color:var(--txt-2);}
 .fp-check-icon{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.53rem;flex-shrink:0;}

@@ -150,14 +150,15 @@ async function updateFingerprint(ip,meta){
   const org=meta.org||'';
   const pub=!isPrivateIPv4(ip);
   setFpCheck('public',pub?'ok':'warn',pub?'Public IPv4 range':'Private / reserved range');
-  const dc=DC_ORG_RE.test(org);
-  setFpCheck('dc',dc?'warn':'ok',dc?'Datacenter / cloud range':'Not a known datacenter range');
+  const dc=org?DC_ORG_RE.test(org):null;
+  setFpCheck('dc',dc===null?'na':dc?'warn':'ok',dc===null?'Datacenter range: not checked':dc?'Datacenter / cloud range':'Not a known datacenter range');
   let proxy=null;
   try{const d=await fetch(`https://freeipapi.com/api/json/${ip}`).then(r=>r.json());if(typeof d.isProxy==='boolean')proxy=d.isProxy;}catch(e){}
   setFpCheck('proxy',proxy===null?'na':proxy?'warn':'ok',proxy===null?'Proxy / VPN: not checked':proxy?'Flagged as proxy / VPN':'No proxy / VPN flag');
   const review=dc||proxy||!pub;
-  badge.textContent=review?'⚠ Review':'✓ Clean';
-  badge.className='fp-score-badge '+(review?'warn':'clean');
+  const partial=dc===null||proxy===null;
+  badge.textContent=review?'⚠ Review':partial?'– Partial':'✓ Clean';
+  badge.className='fp-score-badge '+(review?'warn':partial?'na':'clean');
 }
 
 function copyIP(){
