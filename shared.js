@@ -39,10 +39,13 @@ function showToast(msg){
 }
 
 /* ─── COPY ─── */
+// GA4: one event per Copy click, to see which commands people actually use
+function trackCopy(id){if(typeof gtag==='function')gtag('event','copy_command',{command_id:id});}
 function copyCode(id){
   const el=document.getElementById(id);if(!el)return;
   navigator.clipboard.writeText(el.innerText);
   showToast('✓ Copied to clipboard');
+  trackCopy(id);
 }
 
 /* ─── FAQ ─── */
@@ -72,6 +75,7 @@ function copyShareCard(){
   ].join('\n');
   navigator.clipboard.writeText(text);
   showToast('✓ IP Card copied — paste into Slack!');
+  trackCopy('ip-card');
 }
 
 /* ─── IP DETECTION ─── */
@@ -164,6 +168,7 @@ async function updateFingerprint(ip,meta){
 function copyIP(){
   if(!window.detectedIP)return;
   navigator.clipboard.writeText(window.detectedIP);
+  trackCopy('ip');
   const btn=document.getElementById('copyIpBtn');if(!btn)return;
   btn.classList.add('success');
   btn.innerHTML=`<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
