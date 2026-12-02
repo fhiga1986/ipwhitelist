@@ -241,14 +241,13 @@
       <div class="config-step">
         <div class="step-head"><div class="step-num">2</div><div><div class="step-info-title">Terraform Resource Block</div><div class="step-info-sub">Drop into your .tf file — IaC ready</div></div></div>
         <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">Terraform HCL</span><button class="btn-icon sm" onclick="copyCode('c-aws-tf')">Copy</button></div>
-        <pre tabindex="0" id="c-aws-tf"><span class="t-kw">resource</span> <span class="t-str">"aws_security_group_rule"</span> <span class="t-str">"dev_ip_access"</span> {
-  type              = <span class="t-str">"ingress"</span>
+        <pre tabindex="0" id="c-aws-tf"><span class="t-kw">resource</span> <span class="t-str">"aws_vpc_security_group_ingress_rule"</span> <span class="t-str">"dev_ip_access"</span> {
+  security_group_id = <span class="t-str">"sg-xxxxxxxxxxxxxxxxx"</span>
+  cidr_ipv4         = <span class="t-str">"<span class="t-ip" id="aws-cidr-2">Detecting…/32</span>"</span>
+  ip_protocol       = <span class="t-str">"tcp"</span>
   from_port         = <span class="t-num">443</span>
   to_port           = <span class="t-num">443</span>
-  protocol          = <span class="t-str">"tcp"</span>
-  cidr_blocks       = [<span class="t-ip" id="aws-cidr-2">Detecting…/32</span>]
-  security_group_id = <span class="t-str">"sg-xxxxxxxxxxxxxxxxx"</span>
-  description       = <span class="t-str">"Dev IP — ipwhitelist.dev"</span>
+  description       = <span class="t-str">"Dev IP - ipwhitelist.dev"</span>
 }</pre></div></div>
       </div>
       <div class="config-step">
@@ -262,26 +261,28 @@
     </div>
     <div class="config-panel-inner" id="cpanel-mongo">
       <div class="config-step">
-        <div class="step-head"><div class="step-num">1</div><div><div class="step-info-title">CIDR for Atlas UI</div><div class="step-info-sub">Network Access → Add IP Address</div></div></div>
+        <div class="step-head"><div class="step-num">1</div><div><div class="step-info-title">CIDR for Atlas UI</div><div class="step-info-sub">Database &amp; Network Access → IP Access List → Add IP Address</div></div></div>
         <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">CIDR</span><button class="btn-icon sm" onclick="copyCode('c-mongo-cidr')">Copy</button></div>
-        <pre tabindex="0" id="c-mongo-cidr"><span class="t-ip" id="mongo-cidr-1">Detecting…/32</span>   <span class="t-cm"># Paste in Atlas → Network Access → Add IP</span></pre></div></div>
+        <pre tabindex="0" id="c-mongo-cidr"><span class="t-ip" id="mongo-cidr-1">Detecting…/32</span></pre></div></div>
       </div>
       <div class="config-step">
         <div class="step-head"><div class="step-num">2</div><div><div class="step-info-title">Atlas CLI</div></div></div>
         <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">Atlas CLI</span><button class="btn-icon sm" onclick="copyCode('c-mongo-cli')">Copy</button></div>
         <pre tabindex="0" id="c-mongo-cli"><span class="t-cm"># brew install mongodb-atlas</span>
-<span class="t-kw">atlas</span> accessLists create \
+<span class="t-kw">atlas</span> accessLists create <span class="t-ip" id="mongo-cidr-2">Detecting…/32</span> \
+  --type <span class="t-str">cidrBlock</span> \
   --projectId <span class="t-str">YOUR_PROJECT_ID</span> \
-  --cidr <span class="t-ip" id="mongo-cidr-2">Detecting…/32</span> \
-  --comment <span class="t-str">"Dev IP — ipwhitelist.dev"</span></pre></div></div>
+  --comment <span class="t-str">"Dev IP - ipwhitelist.dev"</span></pre></div></div>
       </div>
       <div class="config-step">
-        <div class="step-head"><div class="step-num">3</div><div><div class="step-info-title">JSON Payload</div></div></div>
+        <div class="step-head"><div class="step-num">3</div><div><div class="step-info-title">JSON Payload</div><div class="step-info-sub">Atlas Admin API — the request body is a list of entries</div></div></div>
         <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">JSON</span><button class="btn-icon sm" onclick="copyCode('c-mongo-json')">Copy</button></div>
-        <pre tabindex="0" id="c-mongo-json">{
-  <span class="t-kw">"ipAddress"</span>: <span class="t-ip" id="mongo-ip-1">Detecting…</span>,
-  <span class="t-kw">"comment"</span>:   <span class="t-str">"Dev IP — ipwhitelist.dev"</span>
-}</pre></div></div>
+        <pre tabindex="0" id="c-mongo-json">[
+  {
+    <span class="t-kw">"ipAddress"</span>: <span class="t-ip" id="mongo-ip-1">Detecting…</span>,
+    <span class="t-kw">"comment"</span>:   <span class="t-str">"Dev IP - ipwhitelist.dev"</span>
+  }
+]</pre></div></div>
       </div>
     </div>
     <div class="config-panel-inner" id="cpanel-gcp">
@@ -291,14 +292,15 @@
         <pre tabindex="0" id="c-gcp-fw"><span class="t-kw">gcloud</span> compute firewall-rules create allow-dev-ip \
   --allow=tcp:<span class="t-num">443</span> \
   --source-ranges=<span class="t-ip" id="gcp-cidr-1">Detecting…/32</span> \
-  --description=<span class="t-str">"Dev IP — ipwhitelist.dev"</span> \
+  --description=<span class="t-str">"Dev IP - ipwhitelist.dev"</span> \
   --project=<span class="t-str">YOUR_PROJECT_ID</span></pre></div></div>
       </div>
       <div class="config-step">
-        <div class="step-head"><div class="step-num">2</div><div><div class="step-info-title">Cloud SQL Authorized Network</div></div></div>
+        <div class="step-head"><div class="step-num">2</div><div><div class="step-info-title">Cloud SQL Authorized Network</div><div class="step-info-sub">This flag replaces the whole list — keep the networks that are already authorized</div></div></div>
         <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">gcloud</span><button class="btn-icon sm" onclick="copyCode('c-gcp-sql')">Copy</button></div>
-        <pre tabindex="0" id="c-gcp-sql"><span class="t-kw">gcloud</span> sql instances patch YOUR_INSTANCE \
-  --authorized-networks=<span class="t-ip" id="gcp-cidr-2">Detecting…/32</span></pre></div></div>
+        <pre tabindex="0" id="c-gcp-sql"><span class="t-cm"># Current list: Cloud SQL → your instance → Connections → Networking</span>
+<span class="t-kw">gcloud</span> sql instances patch YOUR_INSTANCE \
+  --authorized-networks=<span class="t-str">EXISTING_NETWORK_1</span>,<span class="t-str">EXISTING_NETWORK_2</span>,<span class="t-ip" id="gcp-cidr-2">Detecting…/32</span></pre></div></div>
       </div>
     </div>
     <div class="config-panel-inner" id="cpanel-vps">
@@ -362,7 +364,7 @@
 
   <!-- SEO CONTENT — visible text Google indexes -->
   <section class="seo-content reveal">
-    <div class="byline"><span>Written by <a href="/about/">Fernando Higa</a></span><span>Updated October 2026</span><span>6 min read</span></div>
+    <div class="byline"><span>Written by <a href="/about/">Fernando Higa</a></span><span>Updated December 2026</span><span>6 min read</span></div>
 
     <h2>How to find your public IP address</h2>
     <p>Your public IP address is the unique identifier assigned by your Internet Service Provider (ISP) to your internet connection. Unlike your local or private IP address (typically in the 192.168.x.x or 10.x.x.x range), your public IP is visible to all servers and services you connect to on the internet.</p>
@@ -410,7 +412,7 @@
 
     <h2>How to hide or change your public IP address</h2>
     <p>There are several ways to mask your public IP: a <strong>VPN (Virtual Private Network)</strong> routes your traffic through a server in another location, giving you that server's IP. A <strong>proxy server</strong> works similarly but typically without encryption. <strong>Tor</strong> routes traffic through multiple relays for maximum anonymity.</p>
-    <p>For developers who need a stable IP for cloud whitelisting, a VPN with a dedicated static IP (such as those offered by Mullvad or ProtonVPN) is the most practical solution — you whitelist that IP once and never need to update it again.</p>
+    <p>For developers who need a stable IP for cloud whitelisting, the practical solution is an exit address that is yours alone — you whitelist it once and never need to update it again. There are two common ways to get one: a VPN plan that includes a <strong>dedicated IP</strong> (check before you buy — many consumer VPNs only use shared addresses, and some sell dedicated IPs only on business plans), or a small VPS of your own running WireGuard, so that your connections leave through the server's fixed address.</p>
   </section>
 
   <!-- FAQ with Schema -->
@@ -428,7 +430,7 @@
       </div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">How do I whitelist my IP in MongoDB Atlas?</span><span class="faq-chevron">▾</span></button>
-        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">In MongoDB Atlas, go to Network Access → Add IP Address, then paste your CIDR notation from IPWhitelist.dev. Alternatively, use the Atlas CLI command generated above. Your IP must be whitelisted before any client can connect to your Atlas cluster.</div></div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">In MongoDB Atlas, open Database &amp; Network Access → IP Access List → Add IP Address, then paste your CIDR notation from IPWhitelist.dev. Alternatively, use the Atlas CLI command generated above. Your IP must be whitelisted before any client can connect to your Atlas cluster.</div></div>
       </div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">Should I whitelist /32 or a wider range?</span><span class="faq-chevron">▾</span></button>
