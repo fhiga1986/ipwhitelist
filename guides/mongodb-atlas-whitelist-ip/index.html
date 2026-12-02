@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whitelist Your IP in MongoDB Atlas — Access List &amp; Fixes</title>
+  <meta name="description" content="Add your current IP to the MongoDB Atlas IP access list from the UI, CLI, API or Terraform, with your IP pre-filled. Plus a fix for the whitelist error." />
+  <meta name="author" content="Fernando Higa" />
+  <link rel="canonical" href="https://ipwhitelist.dev/guides/mongodb-atlas-whitelist-ip/" />
+  <meta property="og:title" content="Whitelist Your IP in MongoDB Atlas — Access List &amp; Fixes" />
+  <meta property="og:description" content="Add your current IP to the MongoDB Atlas IP access list from the UI, CLI, API or Terraform, with your IP pre-filled. Plus a fix for the whitelist error." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ipwhitelist.dev/guides/mongodb-atlas-whitelist-ip/" />
+  <meta property="og:image" content="https://ipwhitelist.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="IPWhitelist.dev — free developer network tools" />
+  <meta property="og:site_name" content="IPWhitelist.dev" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Whitelist Your IP in MongoDB Atlas — Access List &amp; Fixes" />
+  <meta name="twitter:description" content="Add your current IP to the MongoDB Atlas IP access list from the UI, CLI, API or Terraform, with your IP pre-filled. Plus a fix for the whitelist error." />
+  <meta name="twitter:image" content="https://ipwhitelist.dev/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Add your IP to the MongoDB Atlas IP access list","description":"Add your current public IP to the MongoDB Atlas IP access list from the Atlas UI, the Atlas CLI, the Admin API or Terraform, make it expire by itself, and fix the usual reasons a connection still fails.","url":"https://ipwhitelist.dev/guides/mongodb-atlas-whitelist-ip/","mainEntityOfPage":"https://ipwhitelist.dev/guides/mongodb-atlas-whitelist-ip/","inLanguage":"en","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"Fernando Higa","url":"https://ipwhitelist.dev/about/#author"},"publisher":{"@type":"Organization","name":"IPWhitelist.dev","url":"https://ipwhitelist.dev/"},"about":["MongoDB Atlas IP access list","Atlas CLI","Terraform"]}</script>
+
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../../favicon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared.css" />
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QFLEV7NLEG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode v2: no ad/analytics cookies in the EEA/UK/CH until the consent banner (Google CMP) records a choice
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+    gtag('js', new Date());
+    gtag('config', 'G-QFLEV7NLEG');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5526031626146935"
+     crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ipwhitelist.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Add your IP to the MongoDB Atlas IP access list",
+        "item": "https://ipwhitelist.dev/guides/mongodb-atlas-whitelist-ip/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<nav>
+  <a href="/" class="nav-logo"><div class="nav-logo-mark">⌁</div><span class="nav-logo-text">IP<span>Whitelist</span>.dev</span></a>
+    <div class="nav-center">
+    <a href="/" class="nav-link">My IP</a>
+    <a href="/port-checker/" class="nav-link">Port Checker</a>
+    <a href="/dns-lookup/" class="nav-link">DNS Lookup</a>
+    <a href="/whois-lookup/" class="nav-link">WHOIS</a>
+    <a href="/ssl-checker/" class="nav-link">SSL</a>
+    <a href="/ip-location/" class="nav-link">IP Map</a>
+    <a href="/headers/" class="nav-link">Headers</a>
+    <a href="/ipv6/" class="nav-link">IPv6</a>
+  </div>
+  <div class="nav-right"><span class="badge-free">100% Free</span></div>
+  <button class="hamburger" id="hamburger-btn" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="/" class="mmenu-link"><span class="mmenu-icon">🌐</span>My IP Address</a>
+    <a href="/port-checker/" class="mmenu-link"><span class="mmenu-icon">🔌</span>Port Checker</a>
+    <a href="/dns-lookup/" class="mmenu-link"><span class="mmenu-icon">🔍</span>DNS Lookup</a>
+    <a href="/whois-lookup/" class="mmenu-link"><span class="mmenu-icon">📋</span>WHOIS Lookup</a>
+    <a href="/ssl-checker/" class="mmenu-link"><span class="mmenu-icon">🔒</span>SSL Checker</a>
+    <a href="/ip-location/" class="mmenu-link"><span class="mmenu-icon">🗺️</span>IP Location Map</a>
+    <a href="/headers/" class="mmenu-link"><span class="mmenu-icon">📡</span>HTTP Headers</a>
+    <a href="/latency-test/" class="mmenu-link"><span class="mmenu-icon">⚡</span>Latency Test</a>
+    <a href="/user-agent/" class="mmenu-link"><span class="mmenu-icon">🖥️</span>User Agent</a>
+    <a href="/ipv6/" class="mmenu-link"><span class="mmenu-icon">🔢</span>IPv6 Detector</a>
+</div>
+<main>
+  <header class="hero">
+    <div class="hero-kicker"><div class="hero-kicker-dot"></div>MongoDB Atlas · IP Access List</div>
+    <h1>Add your IP to the MongoDB Atlas IP access list</h1>
+    <p class="hero-sub">Your public IP is detected below and dropped into every command, so you can add it to your project's IP access list — for good or just for a few hours — from the Atlas UI, the Atlas CLI, the Admin API or Terraform.</p>
+  </header>
+
+  <div class="card-wrap">
+    <div class="tool-card">
+      <div class="tool-card-head">
+        <div class="tool-card-title">Your entry, pre-filled</div>
+        <div class="tool-card-desc">Detected from your browser: this is the address Atlas sees when you connect from this network. Replace <code>YOUR_PROJECT_ID</code> with your project ID — <code>atlas projects list</code> shows it.</div>
+      </div>
+      <div class="tool-card-body">
+        <div class="ip-primary-label">Your public IPv4 address</div>
+        <div class="ip-primary-row"><div class="ip-primary-value loading" id="ipDisplay">Detecting…</div></div>
+        <div class="ip-cidr-row"><div class="ip-cidr-badge"><span>CIDR:</span><strong id="cidrDisplay">—</strong></div></div>
+
+        <div class="config-step">
+          <div class="step-head"><div class="step-num">1</div><div><div class="step-info-title">Paste it into the Atlas UI</div><div class="step-info-sub">Database &amp; Network Access → IP Access List → Add IP Address</div></div></div>
+          <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">IP address</span><button class="btn-icon sm" onclick="copyCode('g-ui')">Copy</button></div>
+          <pre tabindex="0" id="g-ui"><span class="t-ip js-ip">YOUR_IP</span></pre></div></div>
+        </div>
+        <div class="config-step">
+          <div class="step-head"><div class="step-num">2</div><div><div class="step-info-title">Or add it with the Atlas CLI</div><div class="step-info-sub">A permanent entry, with a comment that says whose address it is</div></div></div>
+          <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">Atlas CLI</span><button class="btn-icon sm" onclick="copyCode('g-add')">Copy</button></div>
+          <pre tabindex="0" id="g-add"><span class="t-kw">atlas</span> accessLists create <span class="t-ip js-ip">YOUR_IP</span> \
+  --projectId <span class="t-str">YOUR_PROJECT_ID</span> \
+  --comment <span class="t-str">"my-laptop"</span></pre></div></div>
+        </div>
+        <div class="config-step">
+          <div class="step-head"><div class="step-num">3</div><div><div class="step-info-title">Or add it for 6 hours only</div><div class="step-info-sub">Atlas deletes the entry by itself at that UTC time — set here to 6 hours after you opened this page</div></div></div>
+          <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">Atlas CLI</span><button class="btn-icon sm" onclick="copyCode('g-temp')">Copy</button></div>
+          <pre tabindex="0" id="g-temp"><span class="t-kw">atlas</span> accessLists create <span class="t-ip js-ip">YOUR_IP</span> \
+  --projectId <span class="t-str">YOUR_PROJECT_ID</span> \
+  --comment <span class="t-str">"my-laptop, temporary"</span> \
+  --deleteAfter <span class="t-str js-exp">YYYY-MM-DDTHH:MM:SSZ</span></pre></div></div>
+        </div>
+        <div class="config-step">
+          <div class="step-head"><div class="step-num">4</div><div><div class="step-info-title">Remove it when you are done</div><div class="step-info-sub">Or when your IP changes, before adding the new one</div></div></div>
+          <div class="step-body-pad"><div class="code-wrap"><div class="code-top"><span class="code-lang-tag">Atlas CLI</span><button class="btn-icon sm" onclick="copyCode('g-del')">Copy</button></div>
+          <pre tabindex="0" id="g-del"><span class="t-kw">atlas</span> accessLists delete <span class="t-ip js-ip">YOUR_IP</span> \
+  --projectId <span class="t-str">YOUR_PROJECT_ID</span></pre></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-note">
+    <div class="tool-note-inner"><span>ℹ️</span><div><strong>On Windows,</strong> the trailing <code>\</code> only works in Git Bash or WSL. In PowerShell end each line with a backtick (<code>`</code>); in CMD use <code>^</code>, or put the whole command on one line.</div></div>
+  </div>
+
+  <section class="seo-content reveal">
+    <div class="byline"><span>Written by <a href="/about/">Fernando Higa</a></span><span>Updated December 2026</span><span>7 min read</span></div>
+
+    <h2>What the IP access list does</h2>
+    <p>Atlas only accepts client connections that come from an entry in the project's IP access list. An entry is a single IP address, a CIDR block or, for AWS projects with VPC peering, a security group ID. A single address is the same thing as a <code>/32</code> block: <code>203.0.113.42/32</code> means "exactly this address and nobody else".</p>
+    <p>Three details explain most surprises. The list belongs to the <strong>project</strong>, so one entry opens every cluster in that project. It holds up to 200 entries. And it only decides who may reach the cluster — every connection still has to log in as a database user. MongoDB used to call it the <em>IP whitelist</em>, and many drivers and error messages still do.</p>
+
+    <h2>Which address goes on the list</h2>
+    <p>The address Atlas checks is the public one your connection leaves from, which is rarely the one your computer shows in its network settings.</p>
+    <div class="table-wrap"><table class="seo-table">
+      <thead><tr><th>Where the connection comes from</th><th>What to add</th></tr></thead>
+      <tbody>
+        <tr><td>Your laptop or desktop</td><td>The public IP at the top of this page, ideally as a temporary entry.</td></tr>
+        <tr><td>An office network</td><td>The office's public IP. Ask whoever runs the network whether it is static.</td></tr>
+        <tr><td>A VPS or a cloud VM</td><td>The server's public IPv4 address. Run <code>curl -4 https://api.ipify.org</code> on it to see the one Atlas sees.</td></tr>
+        <tr><td>Vercel, Heroku or serverless functions</td><td>There is no fixed address. See <a href="#no-fixed-ip">the section below</a>.</td></tr>
+        <tr><td>A VPC peered with Atlas</td><td>The VPC's private CIDR block or, on AWS, a security group ID.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Option 1: add it in the Atlas UI</h2>
+    <ol>
+      <li>In the Atlas sidebar, under <strong>Security</strong>, open <strong>Database &amp; Network Access</strong>.</li>
+      <li>Choose <strong>IP Access List</strong>, then <strong>Add IP Address</strong>.</li>
+      <li>Enter the address from the top of this page. A CIDR block such as <code>198.51.100.0/24</code> works too, if the whole range is yours.</li>
+      <li>Add a comment that says who and when — for example <code>fernando-laptop 2026-12-01</code>.</li>
+      <li>To make it expire, tick <strong>Save as temporary access list</strong> and pick 6 hours, 1 day or 1 week.</li>
+      <li>Choose <strong>Confirm</strong> and wait until the entry's status changes from Pending to Active.</li>
+    </ol>
+    <p>Changing the list takes the Project Owner or Project Network Access Manager role. An Organization Owner has to add themselves to the project as a Project Owner first.</p>
+
+    <h2>Option 2: add it with the Atlas CLI</h2>
+    <p>Install the CLI — <code>brew install mongodb-atlas</code> on macOS, or the Windows and Linux packages from MongoDB's site — sign in once with <code>atlas auth login</code> and look up the project ID:</p>
+    <div class="code-wrap" style="margin-bottom:20px;"><div class="code-top"><span class="code-lang-tag">Atlas CLI</span><button class="btn-icon sm" onclick="copyCode('g-proj')">Copy</button></div>
+    <pre tabindex="0" id="g-proj"><span class="t-kw">atlas</span> projects list</pre></div>
+    <p>The commands in the card above take the address as an argument, so they work for any address: yours, a teammate's or a CI runner's. If you run the CLI on the machine that needs access, <code>--currentIp</code> adds the address that machine connects from, with nothing to type:</p>
+    <div class="code-wrap" style="margin-bottom:20px;"><div class="code-top"><span class="code-lang-tag">Atlas CLI</span><button class="btn-icon sm" onclick="copyCode('g-current')">Copy</button></div>
+    <pre tabindex="0" id="g-current"><span class="t-kw">atlas</span> accessLists create --currentIp \
+  --projectId <span class="t-str">YOUR_PROJECT_ID</span></pre></div>
+    <p>To see what is on the list — and spot addresses nobody uses any more — ask for it:</p>
+    <div class="code-wrap" style="margin-bottom:20px;"><div class="code-top"><span class="code-lang-tag">Atlas CLI</span><button class="btn-icon sm" onclick="copyCode('g-list')">Copy</button></div>
+    <pre tabindex="0" id="g-list"><span class="t-kw">atlas</span> accessLists list \
+  --projectId <span class="t-str">YOUR_PROJECT_ID</span></pre></div>
+
+    <h2>Option 3: the Admin API or Terraform</h2>
+    <p>The Atlas Administration API takes a <strong>list</strong> of entries, even when you add only one. Send it with a <code>POST</code> to the project's <code>accessList</code> endpoint. <code>deleteAfterDate</code> is optional: it makes the entry temporary and can't be more than a week away.</p>
+    <div class="code-wrap" style="margin-bottom:20px;"><div class="code-top"><span class="code-lang-tag">JSON</span><button class="btn-icon sm" onclick="copyCode('g-api')">Copy</button></div>
+    <pre tabindex="0" id="g-api">[
+  {
+    <span class="t-kw">"ipAddress"</span>: <span class="t-str">"<span class="js-ip">YOUR_IP</span>"</span>,
+    <span class="t-kw">"comment"</span>: <span class="t-str">"my-laptop"</span>,
+    <span class="t-kw">"deleteAfterDate"</span>: <span class="t-str">"<span class="js-exp">YYYY-MM-DDTHH:MM:SSZ</span>"</span>
+  }
+]</pre></div>
+    <p>With the MongoDB Atlas Terraform provider, each entry is one <code>mongodbatlas_project_ip_access_list</code> resource:</p>
+    <div class="code-wrap" style="margin-bottom:20px;"><div class="code-top"><span class="code-lang-tag">Terraform HCL</span><button class="btn-icon sm" onclick="copyCode('g-tf')">Copy</button></div>
+    <pre tabindex="0" id="g-tf"><span class="t-kw">resource</span> <span class="t-str">"mongodbatlas_project_ip_access_list"</span> <span class="t-str">"my_laptop"</span> {
+  project_id = var.project_id
+  ip_address = <span class="t-str">"<span class="js-ip">YOUR_IP</span>"</span>
+  comment    = <span class="t-str">"my-laptop"</span>
+}</pre></div>
+    <p>An entry can't be edited in place: when the address changes, Terraform destroys the old entry and creates a new one.</p>
+
+    <h2>Temporary entries: let the address expire</h2>
+    <p>Home, mobile and café connections change their public IP, and an entry you forget keeps allowing whoever is given that address next. A temporary entry removes the problem: you get in now, and Atlas deletes the entry by itself.</p>
+    <p>In the UI the choices are 6 hours, 1 day or 1 week. With the CLI or the API you set the exact UTC time, up to a week ahead. Two limits are worth knowing: a permanent entry can't be turned into a temporary one, and a security group entry can't be temporary. And when an entry is removed, connections that are already open may stay open for a while.</p>
+
+    <h2>"Could not connect to any servers in your MongoDB Atlas cluster": what to check</h2>
+    <p>Mongoose shows this message whenever it can't reach any server of an Atlas cluster and the failure isn't about the username or password. It points at the IP whitelist because that is the most common cause — not the only one. Other drivers report the same situation as a server selection timeout, for example <code>Server selection timed out after 30000 ms</code>, and the checklist is the same. Work through it in order:</p>
+    <ol>
+      <li><strong>Your address is not on the list.</strong> Compare the list with the IP at the top of this page. A VPN, a phone hotspot and the office network each leave through a different public address, and so does the server your app is deployed on.</li>
+      <li><strong>The entry is not active yet, or it is in another project.</strong> Wait until its status reads Active, and check that you are looking at the project that owns the cluster.</li>
+      <li><strong>Your network blocks port 27017.</strong> Atlas clusters listen on port 27017, and some office, school and hotel networks only let web traffic out. From the machine that fails, run <code>nc -zv NODE_HOSTNAME 27017</code>, or <code>Test-NetConnection NODE_HOSTNAME -Port 27017</code> in PowerShell. Use a node hostname such as <code>cluster0-shard-00-00.abcde.mongodb.net</code>: the Connect dialog lists them when you switch off the SRV connection string.</li>
+      <li><strong>The SRV lookup fails.</strong> An error such as <code>querySrv ECONNREFUSED _mongodb._tcp…</code> means your DNS server can't resolve the <code>mongodb+srv://</code> address, and the access list is not involved. Switch to a public DNS resolver, or use the standard <code>mongodb://</code> connection string from the Connect dialog.</li>
+      <li><strong>The cluster is paused.</strong> Atlas pauses free clusters after 30 days without connections. Resume it from the Atlas UI.</li>
+      <li><strong>It is really a login error.</strong> A message that contains <code>bad auth</code> or <code>Authentication failed</code> means the network path works and the database user or password is wrong. Special characters in a password have to be percent-encoded inside a connection string.</li>
+    </ol>
+    <p>MongoDB's own quick test for the outbound port is to open <code>http://portquiz.net:27017</code> in a browser on that network. If the page loads, port 27017 is not blocked there.</p>
+
+    <h2 id="no-fixed-ip" style="scroll-margin-top:84px;">Vercel, Heroku and other hosts without a fixed IP</h2>
+    <p>Serverless and platform hosts usually send your traffic from addresses that change. MongoDB's own guide for Vercel says that deployments use dynamic IP addresses and that the access list must allow <code>0.0.0.0/0</code> — every address on the internet. MongoDB's documentation warns against that entry, and Atlas emails the project's members when someone adds it, because from then on the database password is the only thing between the internet and your data.</p>
+    <p>If the platform leaves you no choice, limit the damage: keep that app in its own Atlas project (the list is per project), give its database user only the roles it needs, and use a long random password. If you can get a fixed exit address, list that instead — Vercel offers Static IPs on its Pro and Enterprise plans, and on AWS a NAT gateway gives functions one. VPC peering (M10 clusters and up) and private endpoints take the public internet out of the path altogether.</p>
+
+    <h2>Keep it tight</h2>
+    <ul class="bullets">
+      <li>Prefer temporary entries for laptops and for anything on a home or mobile connection.</li>
+      <li>Write who and when in every comment, and delete the entries nobody recognises.</li>
+      <li>Don't leave <code>0.0.0.0/0</code> on a project that holds real data. An organization-level Atlas resource policy can block it for every project.</li>
+      <li>For a team, list one shared exit address — the office or the VPN — instead of every laptop.</li>
+    </ul>
+    <p>The <a href="/">IP whitelist generator</a> writes the same rule for AWS security groups, Google Cloud, UFW, iptables and nginx, and the <a href="/guides/aws-security-group-allow-my-ip/">AWS security group guide</a> covers EC2 security groups step by step.</p>
+  </section>
+
+  <section class="tools-grid-section reveal">
+    <div class="section-label">More Free Tools</div>
+    <div class="tools-grid">
+      <a href="/" class="tool-grid-card"><div class="tgc-icon">🌐</div><div class="tgc-title">My IP Address</div><div class="tgc-desc">Detect your IP + generate cloud whitelist configs</div><div class="tgc-arrow">→</div></a>
+      <a href="/port-checker/" class="tool-grid-card"><div class="tgc-icon">🔌</div><div class="tgc-title">Port Checker</div><div class="tgc-desc">Check if TCP ports are open on any host</div><div class="tgc-arrow">→</div></a>
+      <a href="/ipv6/" class="tool-grid-card"><div class="tgc-icon">🔢</div><div class="tgc-title">IPv6 Detector</div><div class="tgc-desc">Check your IPv6 address and connectivity</div><div class="tgc-arrow">→</div></a>
+      <a href="/dns-lookup/" class="tool-grid-card"><div class="tgc-icon">🔍</div><div class="tgc-title">DNS Lookup</div><div class="tgc-desc">Query A, AAAA, MX, CNAME, TXT, NS records</div><div class="tgc-arrow">→</div></a>
+      <a href="/latency-test/" class="tool-grid-card"><div class="tgc-icon">⚡</div><div class="tgc-title">Latency Test</div><div class="tgc-desc">Measure ping to US, EU, Asia-Pacific regions</div><div class="tgc-arrow">→</div></a>
+      <a href="/ssl-checker/" class="tool-grid-card"><div class="tgc-icon">🔒</div><div class="tgc-title">SSL Checker</div><div class="tgc-desc">Verify SSL certificate validity and expiry</div><div class="tgc-arrow">→</div></a>
+    </div>
+  </section>
+
+  <section class="faq-section reveal">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-heading">MongoDB Atlas access list questions</h2>
+    <div itemscope itemtype="https://schema.org/FAQPage">
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">Is the IP whitelist the same as the IP access list?</span><span class="faq-chevron">▾</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes. MongoDB renamed the IP whitelist to the IP access list and removed the old whitelist API in July 2021. The Atlas UI and documentation say "IP access list"; some drivers and error messages, Mongoose's included, still say "whitelist". It is the same list.</div></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">Does an entry apply to one cluster or to the whole project?</span><span class="faq-chevron">▾</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">To the whole project. Every cluster in the project accepts connections from every entry on the list. Clusters that need different rules — production and experiments, for example — belong in separate projects.</div></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">Is it safe to allow access from anywhere (0.0.0.0/0)?</span><span class="faq-chevron">▾</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">It removes the network filter: anyone on the internet can try to log in, and only the database user's password protects the data. MongoDB's documentation warns against it, and Atlas emails the project's members when it is added. Use it only when your hosting platform has no fixed address, and then with a dedicated project, a least-privilege user and a long random password.</div></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">It works from my laptop but not from my server. Why?</span><span class="faq-chevron">▾</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Because they connect from different public addresses. The access list checks the address each connection comes from, so the server's public IP — or its NAT gateway's — needs its own entry. Run curl -4 https://api.ipify.org on the server to see the address Atlas sees.</div></div>
+      </div>
+      <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">My IP keeps changing. Do I have to update Atlas every time?</span><span class="faq-chevron">▾</span></button>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Yes, unless you change the setup. An entry points at one address, so when your provider assigns a new one you have to add it; this page always shows the current one. To avoid the routine, use temporary entries so old addresses clean themselves up, script the Atlas CLI, or connect through an exit address that doesn't change, such as a VPN with a dedicated IP.</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="footer-brand">IP<span>Whitelist</span>.dev</div>
+  <div class="footer-links"><a href="/">My IP</a><a href="/dns-lookup/">DNS Lookup</a><a href="/latency-test/">Latency Test</a><a href="/user-agent/">User Agent</a><a href="/about/">About</a>
+    <a href="/privacy/">Privacy Policy</a>
+    <a href="/terms/">Terms of Service</a>
+    <a href="/contact/">Contact</a></div>
+  <div class="footer-copy">© 2026 IPWhitelist.dev — Free developer network tools</div>
+</footer>
+<div class="toast" id="toast"><span id="toast-msg">Copied!</span></div>
+<script src="../../shared.js"></script>
+<script>
+  var exp=new Date(Date.now()+6*3600*1000).toISOString().replace(/\.\d+Z$/,'Z');
+  document.querySelectorAll('.js-exp').forEach(function(n){n.textContent=exp;});
+  detectIP().then(function(){
+    if(window.detectedIP) document.querySelectorAll('.js-ip').forEach(function(n){n.textContent=window.detectedIP;});
+  });
+</script>
+</body>
+</html>
