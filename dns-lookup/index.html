@@ -100,13 +100,13 @@
   <header class="hero">
     <div class="hero-kicker">DNS over HTTPS · Google Public DNS</div>
     <h1><em>DNS Lookup</em> Tool</h1>
-    <p class="hero-sub">Query A, AAAA, MX, CNAME, TXT, NS, and SOA records for any domain. Powered by Google's DNS over HTTPS for accurate, real-time resolution that bypasses local caching.</p>
+    <p class="hero-sub">Query A, AAAA, MX, CNAME, TXT, NS, and SOA records for any domain. Queries go to Google Public DNS over HTTPS, skipping your computer's local DNS cache.</p>
   </header>
   <div class="card-wrap">
     <div class="tool-card">
       <div class="tool-card-head">
         <div class="tool-card-title">DNS Record Lookup</div>
-        <div class="tool-card-desc">Enter a domain and select the record type. Results come from a fresh recursive query via Google Public DNS, not from your local cache.</div>
+        <div class="tool-card-desc">Enter a domain and select the record type. Results come from Google Public DNS, not from your local cache. Google may answer from its own cache: the TTL shows how long that copy stays valid.</div>
       </div>
       <div class="tool-card-body">
         <div class="tool-input-row">
@@ -138,11 +138,11 @@
 
 
   <section class="seo-content">
-    <div class="byline"><span>Written by <a href="/about/">Fernando Higa</a></span><span>Updated October 2026</span><span>7 min read</span></div>
+    <div class="byline"><span>Written by <a href="/about/">Fernando Higa</a></span><span>Updated December 2026</span><span>7 min read</span></div>
 
     <h2>What is a DNS lookup?</h2>
-    <p>A DNS (Domain Name System) lookup translates a human-readable domain name like <code>github.com</code> into machine-readable records — most commonly an IP address. Every time you visit a website, your browser performs a DNS lookup behind the scenes. This tool lets you query DNS records directly, bypassing local caches for real-time results.</p>
-    <p>The query goes to Google Public DNS over HTTPS (<code>dns.google</code>), a recursive resolver that fetches the answer from the domain's authoritative name servers. That makes it ideal for checking a record you have just changed: your laptop's cache and your ISP's resolver may still hold the old value, while a fresh recursive query shows what the rest of the world is about to see.</p>
+    <p>A DNS (Domain Name System) lookup translates a human-readable domain name like <code>github.com</code> into machine-readable records — most commonly an IP address. Every time you visit a website, your browser performs a DNS lookup behind the scenes. This tool lets you query DNS records from your browser without going through your computer's DNS cache.</p>
+    <p>The query goes to Google Public DNS over HTTPS (<code>dns.google</code>), a recursive resolver: it answers from its own cache when it holds a valid copy of the record, and asks the domain's authoritative name servers when it doesn't. The TTL next to each result is how many more seconds Google may keep serving that answer. That makes it a useful second opinion after a change — your laptop and your ISP's resolver may hold a different copy than Google — and for the definitive answer you can ask the authoritative server itself, as shown in the troubleshooting table below.</p>
 
     <h2>DNS record types explained</h2>
     <div class="table-wrap"><table class="seo-table">
@@ -179,7 +179,7 @@
       <thead><tr><th>Symptom</th><th>Likely cause</th><th>What to check</th></tr></thead>
       <tbody>
         <tr><td>Site works on www but not on the bare domain</td><td>No A/ALIAS record at the apex, or a CNAME placed at the apex</td><td>Query <code>A</code> for <code>example.com</code> and for <code>www.example.com</code>; use your provider's ALIAS/ANAME at the root.</td></tr>
-        <tr><td>Old IP still showing after a change</td><td>Cached record (high TTL) or edited the wrong zone</td><td>Compare this tool (fresh) with <code>nslookup</code> on your machine (cached); check the SOA serial increased.</td></tr>
+        <tr><td>Old IP still showing after a change</td><td>Cached record (high TTL) or edited the wrong zone</td><td>Ask the authoritative server directly: <code>dig +norecurse @ns1.example.net example.com A</code>, using one of the domain's NS records; check the SOA serial increased.</td></tr>
         <tr><td>Email bounces or goes to spam</td><td>Missing MX, SPF, DKIM or DMARC</td><td>Query <code>MX</code> and <code>TXT</code>; there must be exactly one SPF record and it must end in <code>-all</code> or <code>~all</code>.</td></tr>
         <tr><td>Certificate issuance fails</td><td>A CAA record excludes your certificate authority</td><td>Query <code>CAA</code>; add your CA or remove the restriction.</td></tr>
         <tr><td>Verification record "not found"</td><td>TXT added at the wrong name or with surrounding quotes</td><td>Query <code>TXT</code> for the exact host the provider asked for (often <code>_acme-challenge</code> or <code>_dmarc</code>).</td></tr>
@@ -216,11 +216,11 @@
     <div itemscope itemtype="https://schema.org/FAQPage">
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">Why use DNS over HTTPS instead of my local resolver?</span><span class="faq-chevron">▾</span></button>
-        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Your local resolver may have cached outdated records, or your ISP may intercept DNS queries. Google's DoH API queries authoritative nameservers directly, giving you the most current, accurate results — which matters when you've just updated a DNS record and want to verify propagation.</div></div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Your local resolver may have cached outdated records, or your ISP may intercept DNS queries. Asking Google Public DNS over an encrypted HTTPS connection gives you an independent answer from outside your network — useful when you've just updated a record. Google caches answers too, for up to the record's TTL; to see exactly what the authoritative name server returns, query it with <code>dig +norecurse</code>.</div></div>
       </div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">How long does DNS propagation take?</span><span class="faq-chevron">▾</span></button>
-        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">DNS changes typically propagate globally within 15–60 minutes when TTL values are low. However, if your previous record had a high TTL (e.g. 86400 seconds = 24 hours), caches across the internet may hold the old value for up to that long. Name-server changes at the registrar can take up to 48 hours. This tool bypasses caching and shows the current authoritative answer.</div></div>
+        <div class="faq-a" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">Each resolver keeps serving the old record until its cached copy expires, so the wait depends on the TTL the record had before the change: about five minutes with TTL 300, up to a day with 86400 (24 hours). Name-server changes at the registrar can take up to 48 hours. This tool shows what Google Public DNS returns right now, which can itself be a cached copy — the TTL in the result tells you for how much longer.</div></div>
       </div>
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)"><span class="faq-q-text" itemprop="name">What is TTL in DNS?</span><span class="faq-chevron">▾</span></button>
