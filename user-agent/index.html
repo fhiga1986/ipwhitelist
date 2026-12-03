@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050709" />
   <title>User Agent Checker — What Is My User Agent?</title>
   <meta name="description" content="Free user agent checker. See your user agent string, browser, OS, screen resolution and timezone exactly as web servers see you. No signup." />
   <meta name="author" content="Fernando Higa" />
@@ -67,7 +67,8 @@
   </script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
+<!-- Icons: Lucide v1.87.0 (lucide.dev), ISC License, (c) Lucide Contributors -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-binary" viewBox="0 0 24 24"><rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></symbol><symbol id="i-radio-tower" viewBox="0 0 24 24"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></symbol></svg>
 <nav>
   <a href="/" class="nav-logo"><div class="nav-logo-mark">⌁</div><span class="nav-logo-text">IP<span>Whitelist</span>.dev</span></a>
     <div class="nav-center">
@@ -87,20 +88,20 @@
 </nav>
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
-    <a href="/" class="mmenu-link"><span class="mmenu-icon">🌐</span>My IP Address</a>
-    <a href="/port-checker/" class="mmenu-link"><span class="mmenu-icon">🔌</span>Port Checker</a>
-    <a href="/dns-lookup/" class="mmenu-link"><span class="mmenu-icon">🔍</span>DNS Lookup</a>
-    <a href="/whois-lookup/" class="mmenu-link"><span class="mmenu-icon">📋</span>WHOIS Lookup</a>
-    <a href="/ssl-checker/" class="mmenu-link"><span class="mmenu-icon">🔒</span>SSL Checker</a>
-    <a href="/ip-location/" class="mmenu-link"><span class="mmenu-icon">🗺️</span>IP Location Map</a>
-    <a href="/headers/" class="mmenu-link"><span class="mmenu-icon">📡</span>HTTP Headers</a>
-    <a href="/latency-test/" class="mmenu-link"><span class="mmenu-icon">⚡</span>Latency Test</a>
-    <a href="/user-agent/" class="mmenu-link  active"><span class="mmenu-icon">🖥️</span>User Agent</a>
-    <a href="/ipv6/" class="mmenu-link"><span class="mmenu-icon">🔢</span>IPv6 Detector</a>
+    <a href="/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>My IP Address</a>
+    <a href="/port-checker/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></span>Port Checker</a>
+    <a href="/dns-lookup/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>DNS Lookup</a>
+    <a href="/whois-lookup/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span>WHOIS Lookup</a>
+    <a href="/ssl-checker/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>SSL Checker</a>
+    <a href="/ip-location/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></span>IP Location Map</a>
+    <a href="/headers/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-radio-tower"/></svg></span>HTTP Headers</a>
+    <a href="/latency-test/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span>Latency Test</a>
+    <a href="/user-agent/" class="mmenu-link  active"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>User Agent</a>
+    <a href="/ipv6/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-binary"/></svg></span>IPv6 Detector</a>
 </div>
 <main>
   <header class="hero">
-    <div class="hero-kicker"><div class="hero-kicker-dot"></div>User Agent Checker · Browser · OS · Screen</div>
+    <div class="hero-kicker">User Agent Checker · Browser · OS · Screen</div>
     <h1><em>User Agent</em> Checker</h1>
     <p class="hero-sub">Free user agent checker. See your complete browser fingerprint — browser version, OS, rendering engine, screen resolution, and timezone — exactly as web servers see you.</p>
   </header>
@@ -124,7 +125,7 @@
   </div>
 
 
-  <section class="seo-content reveal">
+  <section class="seo-content">
     <div class="byline"><span>Written by <a href="/about/">Fernando Higa</a></span><span>Updated October 2026</span><span>6 min read</span></div>
 
     <h2>What is a user agent checker?</h2>
@@ -166,22 +167,22 @@
     <p>In Firefox: type <code>about:config</code> in the address bar → search for <code>general.useragent.override</code> → create a new string value with your desired user agent. In Safari: enable the Develop menu in Settings → Advanced, then Develop → User Agent.</p>
   </section>
 
-  <section class="tools-grid-section reveal">
+  <section class="tools-grid-section">
     <div class="section-label">More Free Tools</div>
     <div class="tools-grid">
-      <a href="/" class="tool-grid-card"><div class="tgc-icon">🌐</div><div class="tgc-title">My IP Address</div><div class="tgc-desc">Detect your IP + generate cloud whitelist configs</div><div class="tgc-arrow">→</div></a>
-      <a href="/port-checker/" class="tool-grid-card"><div class="tgc-icon">🔌</div><div class="tgc-title">Port Checker</div><div class="tgc-desc">Test if TCP ports are open on any host</div><div class="tgc-arrow">→</div></a>
-      <a href="/dns-lookup/" class="tool-grid-card"><div class="tgc-icon">🔍</div><div class="tgc-title">DNS Lookup</div><div class="tgc-desc">Query A, AAAA, MX, CNAME, TXT, NS records</div><div class="tgc-arrow">→</div></a>
-      <a href="/whois-lookup/" class="tool-grid-card"><div class="tgc-icon">📋</div><div class="tgc-title">WHOIS Lookup</div><div class="tgc-desc">Find domain owner and registration info</div><div class="tgc-arrow">→</div></a>
-      <a href="/ssl-checker/" class="tool-grid-card"><div class="tgc-icon">🔒</div><div class="tgc-title">SSL Checker</div><div class="tgc-desc">Verify SSL certificate validity and expiry</div><div class="tgc-arrow">→</div></a>
-      <a href="/ip-location/" class="tool-grid-card"><div class="tgc-icon">🗺️</div><div class="tgc-title">IP Location Map</div><div class="tgc-desc">Find any IP location on an interactive map</div><div class="tgc-arrow">→</div></a>
-      <a href="/headers/" class="tool-grid-card"><div class="tgc-icon">📡</div><div class="tgc-title">HTTP Headers</div><div class="tgc-desc">Inspect request and security headers</div><div class="tgc-arrow">→</div></a>
-      <a href="/latency-test/" class="tool-grid-card"><div class="tgc-icon">⚡</div><div class="tgc-title">Latency Test</div><div class="tgc-desc">Measure ping to US, EU, Asia-Pacific regions</div><div class="tgc-arrow">→</div></a>
-      <a href="/ipv6/" class="tool-grid-card"><div class="tgc-icon">🔢</div><div class="tgc-title">IPv6 Detector</div><div class="tgc-desc">Check your IPv6 address and connectivity</div><div class="tgc-arrow">→</div></a>
+      <a href="/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></div><div class="tgc-title">My IP Address</div><div class="tgc-desc">Detect your IP + generate cloud whitelist configs</div></a>
+      <a href="/port-checker/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></div><div class="tgc-title">Port Checker</div><div class="tgc-desc">Test if TCP ports are open on any host</div></a>
+      <a href="/dns-lookup/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></div><div class="tgc-title">DNS Lookup</div><div class="tgc-desc">Query A, AAAA, MX, CNAME, TXT, NS records</div></a>
+      <a href="/whois-lookup/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div><div class="tgc-title">WHOIS Lookup</div><div class="tgc-desc">Find domain owner and registration info</div></a>
+      <a href="/ssl-checker/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div><div class="tgc-title">SSL Checker</div><div class="tgc-desc">Verify SSL certificate validity and expiry</div></a>
+      <a href="/ip-location/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></div><div class="tgc-title">IP Location Map</div><div class="tgc-desc">Find any IP location on an interactive map</div></a>
+      <a href="/headers/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-radio-tower"/></svg></div><div class="tgc-title">HTTP Headers</div><div class="tgc-desc">Inspect request and security headers</div></a>
+      <a href="/latency-test/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></div><div class="tgc-title">Latency Test</div><div class="tgc-desc">Measure ping to US, EU, Asia-Pacific regions</div></a>
+      <a href="/ipv6/" class="tool-grid-card"><div class="tgc-icon"><svg class="ico" aria-hidden="true"><use href="#i-binary"/></svg></div><div class="tgc-title">IPv6 Detector</div><div class="tgc-desc">Check your IPv6 address and connectivity</div></a>
     </div>
   </section>
 
-  <section class="faq-section reveal">
+  <section class="faq-section">
     <div class="section-label">FAQ</div>
     <h2 class="section-heading">User agent questions</h2>
     <div itemscope itemtype="https://schema.org/FAQPage">

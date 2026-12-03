@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050709" />
   <title>About — IPWhitelist.dev Free Network Tools</title>
   <meta name="description" content="About IPWhitelist.dev — a free suite of 10 developer network tools for IP detection, cloud whitelist configs, port checking, DNS and more." />
   <meta name="author" content="Fernando Higa" />
@@ -38,7 +38,7 @@
     .about-wrap { max-width: 740px; margin: 0 auto; padding: 60px 20px 80px; position: relative; z-index: 1; }
     .about-hero { margin-bottom: 56px; }
     .about-title { font-family: var(--serif); font-size: clamp(2rem,5vw,3.4rem); font-weight: 400; line-height: 1.1; margin-bottom: 16px; }
-    .about-title em { font-style: italic; color: var(--lime); }
+    .about-title em { font-style: normal; color: inherit; }
     .about-subtitle { font-size: .97rem; color: var(--txt-2); line-height: 1.8; max-width: 580px; }
     .about-section { margin-bottom: 48px; }
     .about-section h2 { font-size: 1.1rem; font-weight: 600; color: var(--txt); margin-bottom: 12px; padding-left: 12px; border-left: 3px solid var(--lime); }
@@ -48,21 +48,21 @@
     .tools-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
     .tool-item { background: var(--ink-2); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px 16px; text-decoration: none; transition: border-color .15s; }
     .tool-item:hover { border-color: var(--border-act); }
-    .tool-item-icon { font-size: 1.1rem; margin-bottom: 6px; }
+    .tool-item-icon { display: flex; font-size: 1.1rem; margin-bottom: 8px; color: var(--lime); }
     .tool-item-name { font-size: .85rem; font-weight: 600; color: var(--txt); margin-bottom: 3px; }
     .tool-item-desc { font-size: .76rem; color: var(--txt-3); }
     .stack-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 16px; }
     .stack-item { background: var(--ink-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px 14px; }
-    .stack-label { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--txt-3); margin-bottom: 4px; }
+    .stack-label { font-size: .8125rem; color: var(--txt-3); margin-bottom: 4px; }
     .stack-value { font-size: .82rem; color: var(--txt); font-weight: 500; }
     .principles { list-style: none; padding: 0; margin-top: 12px; }
     .principles li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .87rem; color: var(--txt-2); line-height: 1.6; }
     .principles li:last-child { border-bottom: none; }
-    .principles li span:first-child { color: var(--lime); font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+    .principles li span:first-child { display: flex; color: var(--lime); font-size: 1rem; flex-shrink: 0; margin-top: 3px; }
     .author-card { display: flex; gap: 18px; align-items: flex-start; background: var(--ink-2); border: 1px solid var(--border-hi); border-radius: var(--r-lg); padding: 22px 24px; }
     .author-avatar { width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; font-size: 1rem; color: var(--lime); background: var(--lime-dim); border: 1px solid var(--border-act); }
     .author-name { font-family: var(--serif); font-size: 1.35rem; color: var(--txt); }
-    .author-role { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--txt-3); margin: 4px 0 12px; }
+    .author-role { font-size: .875rem; color: var(--txt-3); margin: 4px 0 12px; }
     .author-links { font-size: .8rem; }
     @media(max-width:700px) { .tools-list { grid-template-columns: 1fr; } .stack-grid { grid-template-columns: 1fr 1fr; } .author-card { flex-direction: column; } }
   </style>
@@ -120,7 +120,8 @@
   </script>
 </head>
 <body>
-<canvas id="bg-canvas"></canvas>
+<!-- Icons: Lucide v1.87.0 (lucide.dev), ISC License, (c) Lucide Contributors -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-binary" viewBox="0 0 24 24"><rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></symbol><symbol id="i-radio-tower" viewBox="0 0 24 24"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></symbol></svg>
 
 <nav>
   <a href="/" class="nav-logo">
@@ -146,16 +147,16 @@
 </nav>
 
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/" class="mmenu-link"><span class="mmenu-icon">🌐</span>My IP Address</a>
-  <a href="/port-checker/" class="mmenu-link"><span class="mmenu-icon">🔌</span>Port Checker</a>
-  <a href="/dns-lookup/" class="mmenu-link"><span class="mmenu-icon">🔍</span>DNS Lookup</a>
-  <a href="/whois-lookup/" class="mmenu-link"><span class="mmenu-icon">📋</span>WHOIS Lookup</a>
-  <a href="/ssl-checker/" class="mmenu-link"><span class="mmenu-icon">🔒</span>SSL Checker</a>
-  <a href="/ip-location/" class="mmenu-link"><span class="mmenu-icon">🗺️</span>IP Location Map</a>
-  <a href="/headers/" class="mmenu-link"><span class="mmenu-icon">📡</span>HTTP Headers</a>
-  <a href="/latency-test/" class="mmenu-link"><span class="mmenu-icon">⚡</span>Latency Test</a>
-  <a href="/user-agent/" class="mmenu-link"><span class="mmenu-icon">🖥️</span>User Agent</a>
-  <a href="/ipv6/" class="mmenu-link"><span class="mmenu-icon">🔢</span>IPv6 Detector</a>
+  <a href="/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span>My IP Address</a>
+  <a href="/port-checker/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></span>Port Checker</a>
+  <a href="/dns-lookup/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span>DNS Lookup</a>
+  <a href="/whois-lookup/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg></span>WHOIS Lookup</a>
+  <a href="/ssl-checker/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>SSL Checker</a>
+  <a href="/ip-location/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></span>IP Location Map</a>
+  <a href="/headers/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-radio-tower"/></svg></span>HTTP Headers</a>
+  <a href="/latency-test/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span>Latency Test</a>
+  <a href="/user-agent/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>User Agent</a>
+  <a href="/ipv6/" class="mmenu-link"><span class="mmenu-icon"><svg class="ico" aria-hidden="true"><use href="#i-binary"/></svg></span>IPv6 Detector</a>
 </div>
 
 <div class="about-wrap">
@@ -189,52 +190,52 @@
     <h2>The 10 Free Tools</h2>
     <div class="tools-list">
       <a href="/" class="tool-item">
-        <div class="tool-item-icon">🌐</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></div>
         <div class="tool-item-name">IP Whitelist Config Generator</div>
         <div class="tool-item-desc">Detect your IP + generate AWS, MongoDB, GCP, Linux configs</div>
       </a>
       <a href="/port-checker/" class="tool-item">
-        <div class="tool-item-icon">🔌</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></div>
         <div class="tool-item-name">Port Checker</div>
         <div class="tool-item-desc">Test if TCP ports are open on any host</div>
       </a>
       <a href="/dns-lookup/" class="tool-item">
-        <div class="tool-item-icon">🔍</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></div>
         <div class="tool-item-name">DNS Lookup</div>
         <div class="tool-item-desc">Query A, AAAA, MX, CNAME, TXT, NS records</div>
       </a>
       <a href="/whois-lookup/" class="tool-item">
-        <div class="tool-item-icon">📋</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-list"/></svg></div>
         <div class="tool-item-name">WHOIS Lookup</div>
         <div class="tool-item-desc">Find domain owner, registrar and expiry date</div>
       </a>
       <a href="/ssl-checker/" class="tool-item">
-        <div class="tool-item-icon">🔒</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div>
         <div class="tool-item-name">SSL Checker</div>
         <div class="tool-item-desc">Verify SSL certificate validity and expiry</div>
       </a>
       <a href="/ip-location/" class="tool-item">
-        <div class="tool-item-icon">🗺️</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></div>
         <div class="tool-item-name">IP Location Map</div>
         <div class="tool-item-desc">Find any IP address location on an interactive map</div>
       </a>
       <a href="/headers/" class="tool-item">
-        <div class="tool-item-icon">📡</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-radio-tower"/></svg></div>
         <div class="tool-item-name">HTTP Headers Checker</div>
         <div class="tool-item-desc">Inspect request headers and analyze security headers</div>
       </a>
       <a href="/latency-test/" class="tool-item">
-        <div class="tool-item-icon">⚡</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></div>
         <div class="tool-item-name">Global Latency Test</div>
         <div class="tool-item-desc">Measure ping to US, EU, and Asia Pacific cloud regions</div>
       </a>
       <a href="/user-agent/" class="tool-item">
-        <div class="tool-item-icon">🖥️</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></div>
         <div class="tool-item-name">User Agent Checker</div>
         <div class="tool-item-desc">Full browser and OS fingerprint breakdown</div>
       </a>
       <a href="/ipv6/" class="tool-item">
-        <div class="tool-item-icon">🔢</div>
+        <div class="tool-item-icon"><svg class="ico" aria-hidden="true"><use href="#i-binary"/></svg></div>
         <div class="tool-item-name">IPv6 Detector</div>
         <div class="tool-item-desc">Check your IPv6 address and connectivity</div>
       </a>
@@ -244,12 +245,12 @@
   <div class="about-section">
     <h2>Our Principles</h2>
     <ul class="principles">
-      <li><span>🔒</span><span><strong>Privacy first:</strong> All tools run entirely in your browser. Your IP address and query data are never sent to our servers. We have no backend infrastructure — there is nothing to store your data on.</span></li>
-      <li><span>⚡</span><span><strong>Zero friction:</strong> No registration, no email, no credit card. Open a tool and use it immediately. We believe developer tools should get out of your way.</span></li>
-      <li><span>🆓</span><span><strong>Free forever:</strong> All 10 tools are permanently free. The site is funded by Google AdSense advertising, which means you pay with a small amount of attention rather than money. Advertisers have no influence on the tools, the results they show or the articles.</span></li>
-      <li><span>🧪</span><span><strong>Honest about limits:</strong> A browser cannot do everything a terminal can. Where a tool is limited — the port checker can't probe SSH, the SSL checker reads Certificate Transparency logs rather than the live server — the page says so and gives you the command-line alternative instead of pretending.</span></li>
-      <li><span>🔧</span><span><strong>Genuinely useful:</strong> Every tool solves a real problem that real developers face regularly. We don't add tools for the sake of adding them — each one earns its place.</span></li>
-      <li><span>📱</span><span><strong>Works everywhere:</strong> Desktop, tablet, mobile — the site is fully responsive. The mobile hamburger menu gives you access to all 10 tools on any screen size.</span></li>
+      <li><span><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><span><strong>Privacy first:</strong> All tools run entirely in your browser. Your IP address and query data are never sent to our servers. We have no backend infrastructure — there is nothing to store your data on.</span></li>
+      <li><span><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><span><strong>Zero friction:</strong> No registration, no email, no credit card. Open a tool and use it immediately. We believe developer tools should get out of your way.</span></li>
+      <li><span><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span><span><strong>Free forever:</strong> All 10 tools are permanently free. The site is funded by Google AdSense advertising, which means you pay with a small amount of attention rather than money. Advertisers have no influence on the tools, the results they show or the articles.</span></li>
+      <li><span><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg></span><span><strong>Honest about limits:</strong> A browser cannot do everything a terminal can. Where a tool is limited — the port checker can't probe SSH, the SSL checker reads Certificate Transparency logs rather than the live server — the page says so and gives you the command-line alternative instead of pretending.</span></li>
+      <li><span><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg></span><span><strong>Genuinely useful:</strong> Every tool solves a real problem that real developers face regularly. We don't add tools for the sake of adding them — each one earns its place.</span></li>
+      <li><span><svg class="ico" aria-hidden="true"><use href="#i-smartphone"/></svg></span><span><strong>Works everywhere:</strong> Desktop, tablet, mobile — the site is fully responsive. The mobile hamburger menu gives you access to all 10 tools on any screen size.</span></li>
     </ul>
   </div>
 
