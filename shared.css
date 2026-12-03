@@ -326,7 +326,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:32
   .tools-grid>:last-child:nth-child(odd){grid-column:1/-1;}
   .tool-card-head{padding:22px 18px 0;}
   .tool-card-body{padding:0 18px 22px;}
-  .tool-input{flex:1 1 100%;min-width:0;}
+  .tool-input,.tool-input-select{flex:1 1 100%;min-width:0;}
   .tool-input,.tool-input-select{font-size:1rem;}
   .btn-run{flex:1 1 100%;}
   .btn-icon{min-height:40px;}
